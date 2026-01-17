@@ -1,0 +1,77 @@
+{
+    "kind": "collectionType",
+    "collectionName": "case_studies",
+    "info": {
+        "singularName": "case-study",
+        "pluralName": "case-studies",
+        "displayName": "Case Study",
+        "description": "Case studies and portfolio projects"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "client": {
+            "type": "string"
+        },
+        "services": {
+            "type": "text"
+        },
+        "year": {
+            "type": "string"
+        },
+        "category": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text",
+            "maxLength": 600
+        },
+        "content": {
+            "type": "blocks"
+        },
+        "heroImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "thumbnail": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "gallery": {
+            "type": "media",
+            "multiple": true,
+            "required": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "nextCaseStudy": {
+            "type": "relation",
+            "relation": "oneToOne",
+            "target": "api::case-study.case-study"
+        }
+    }
+}
